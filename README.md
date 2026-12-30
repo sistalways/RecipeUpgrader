@@ -24,6 +24,10 @@ apps/
   web/      React + Vite + TypeScript frontend — no secrets, Google sign-in via Supabase
 packages/
   shared/   Zod schemas shared by both apps (single source of truth for request/response shapes)
+security/
+  zap-baseline/   OWASP ZAP scan of the live deployment: triage, raw evidence, reports
+supabase/
+  migrations/     Database schema, including row-level security for saved recipes
 ```
 
 ## Prerequisites
@@ -107,13 +111,25 @@ pnpm test
 - Two model tiers: a fast model (`MODEL_FAST`) generates a standard recipe for the dish name, and a reasoning model (`MODEL_REASONING`) rewrites it to hit the goal. Every model response is parsed as JSON and validated with a schema before anything downstream sees it; invalid output gets one retry, then a safe `502` — never raw model output to the client.
 - Tavily powers the optional nearby-availability check: for a curated list of common substitute ingredients, it searches whether the nearest store (found via OpenStreetMap) actually sells each one. Raw search results never reach a prompt — they're condensed into structured `{ ingredient, store, available, priceUsd? }` facts first, before the rewrite step ever sees them.
 
+## Security
+
+Security was built in from the start, not added at the end. The short version:
+
+- **Untrusted input everywhere:** user text, LLM output and web search content are all treated as untrusted and validated with strict Zod schemas. Prompt-injection defenses are covered by automated tests.
+- **Auth and data access:** login tokens are verified against Supabase's public signing keys, and Postgres row-level security enforces that users only ever see their own saved recipes (verified with a second test account).
+- **Hardened responses:** strict CSP, HSTS, Permissions-Policy and clickjacking protection on the website; Helmet headers, a CORS allowlist, rate limiting and `Cache-Control: no-store` on the API.
+- **Static and dependency scanning:** CodeQL and Dependabot run on every push.
+- **Dynamic scanning:** the live site and API were scanned with OWASP ZAP. 0 failures, and the 3 gaps it found were fixed and verified. See the [DAST writeup](security/zap-baseline/README.md).
+
+The full threat model, every defense and the known gaps are in [SECURITY.md](./SECURITY.md).
+
 ## Deployment
 
 The API runs on **Render**, the website on **Cloudflare Pages**. Both are configured directly in their own dashboards, not from files in this repo (`render.yaml` covers the API's service definition; the dashboard holds the actual secrets).
 
 ## Status
 
-The full recipe upgrade flow (generate a standard recipe → compute macros → optional nearby-availability check → rewrite → recompute macros) works end to end, deployed and verified against the real Nebius Token Factory / Nemotron models. Google sign-in is required, and signed-in users can save recipes. (A guest mode let hackathon judges use the app without logging in; it was removed after the submission deadline.) Kroger and a Supabase-backed cache (vs. the current in-memory one) are not implemented — see PROJECT.md for the full plan and [SECURITY.md](./SECURITY.md) for the threat model and what's actually built versus still a gap.
+The full recipe upgrade flow (generate a standard recipe → compute macros → optional nearby-availability check → rewrite → recompute macros) works end to end, deployed and verified against the real Nebius Token Factory / Nemotron models. Google sign-in is required, and signed-in users can save recipes. (A guest mode let hackathon judges use the app without logging in; it was removed after the submission deadline.) Kroger and a Supabase-backed cache (vs. the current in-memory one) are not implemented — see PROJECT.md for the full plan and [SECURITY.md](./SECURITY.md) for the threat model and what's actually built versus still a gap. The live deployment passed an OWASP ZAP baseline scan with 0 failures after three header fixes (see [security/zap-baseline/](security/zap-baseline/README.md)).
 
 ## Feedback
 

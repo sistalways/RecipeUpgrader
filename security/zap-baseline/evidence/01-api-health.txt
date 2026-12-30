@@ -1,0 +1,2 @@
+$ curl https://recipeupgrader-api.onrender.com/api/health
+{"status":"ok"}
