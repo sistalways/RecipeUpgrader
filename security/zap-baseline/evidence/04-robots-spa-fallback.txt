@@ -1,0 +1,16 @@
+$ curl -sI https://recipeupgrader.pages.dev/robots.txt
+HTTP/2 200 
+date: Wed, 30 Dec 2026 03:43:31 GMT
+content-type: text/html; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+etag: "de13282388fb01c100077b81957d2803"
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://recipeupgrader-api.onrender.com https://nuzeiclatdzibxdmzpyi.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A9GyJKxdeXSaDFXQKetJagrSz0t9XYFq%2FHIQf8Om5HxWS8LnsRxqs3BNeAiyGht8WbuNs4wVWIDplUkIE%2BIIREv7coSCnK3zo06%2Flt%2BhY7rUgSze7CoVjn%2BMfZmBD8XpkiRC1gklfjge6S84%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a71e0a707cf12ba3-PHL
+alt-svc: h3=":443"; ma=86400

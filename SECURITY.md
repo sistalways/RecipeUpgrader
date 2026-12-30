@@ -50,13 +50,18 @@ Every route is rate-limited by IP (100 requests / 10 minutes); `POST /api/upgrad
 ### HTTP hardening
 `@fastify/helmet` sets standard security headers (CSP, `X-Content-Type-Options`, `X-Frame-Options`, HSTS, etc.) on every API response. CORS is an explicit allowlist (`ALLOWED_ORIGINS`) — never a wildcard.
 
-The deployed website carries its own CSP too, separate from the API's: `apps/web/public/_headers` (copied into the build output and read directly by Cloudflare Pages) sets a strict policy — `script-src 'self'` and `style-src 'self'` with no `'unsafe-inline'`, since the production build has no inline scripts or styles to accommodate, plus `connect-src` scoped to the site's own origin and the live API.
+The deployed website carries its own headers too, separate from the API's: `apps/web/public/_headers` (copied into the build output and read directly by Cloudflare Pages) sets a strict CSP (`script-src 'self'` and `style-src 'self'` with no `'unsafe-inline'`, since the production build has no inline scripts or styles to accommodate, plus `connect-src` scoped to the site's own origin, the live API and Supabase), along with `Strict-Transport-Security`, a `Permissions-Policy` that blocks camera, microphone, payment and USB access while still allowing geolocation for the location feature, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
+
+Every API response also carries `Cache-Control: no-store`, set by an `onSend` hook in `apps/api/src/server.ts`, so browsers and proxies never keep a copy of a user's saved recipes.
 
 ### Error handling and logging
 A small set of typed errors (`ValidationError`, `UpstreamError`, `RateLimitError`, `AuthError`, `NotFoundError`) map to safe, generic JSON responses. Stack traces, raw upstream errors, prompts, and failed model output never reach the client. Logs are structured JSON and never include API keys, auth tokens, full user input at volume, raw prompts, or precise location data.
 
 ### Dependency security
 Dependabot and CodeQL run on every push. All 21 vulnerabilities flagged since this repo went public were resolved the same day they were found — most required a major-version bump rather than a patch release (vitest 2→4 to drop a vulnerable transitive dependency entirely; Zod 3→4, since the fix was never backported to the 3.x line). Both were verified by more than a version bump: full test suite, typecheck, lint, a production build, and — for the Zod change — actually booting the compiled server with real environment variables to confirm startup validation still worked at runtime, not just at the type level.
+
+### Dynamic scanning (DAST)
+The deployed frontend and API were scanned with an OWASP ZAP baseline scan (passive, no attack payloads) on December 29, 2026. Both hosts had 0 failures. Every alert was checked against the real response headers with curl before deciding what it meant. Three gaps were found and fixed, then confirmed with curl and a rescan: the frontend was missing `Strict-Transport-Security` and `Permissions-Policy`, and the API sent no `Cache-Control` header. The remaining alerts were accepted with a reason or marked informational. Full triage, raw evidence and the scan's limits are in [security/zap-baseline/](security/zap-baseline/README.md).
 
 ## Known gaps
 
