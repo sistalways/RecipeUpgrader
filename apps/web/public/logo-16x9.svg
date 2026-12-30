@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="45%" stop-color="#fafaf9" />
+      <stop offset="100%" stop-color="#fafaf9" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)" />
+
+  <!-- badge -->
+  <rect x="520" y="150" width="240" height="34" rx="17" fill="#d1fae5" />
+  <text x="640" y="173" text-anchor="middle" font-family="-apple-system, Segoe UI, Inter, sans-serif"
+        font-size="14" font-weight="700" letter-spacing="1" fill="#047857">POWERED BY NVIDIA NEMOTRON</text>
+
+  <!-- mark -->
+  <g transform="translate(560,220)">
+    <rect x="2" y="2" width="160" height="160" rx="40" fill="#059669" />
+    <line x1="50" y1="35" x2="50" y2="65" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+    <line x1="70" y1="35" x2="70" y2="65" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+    <line x1="90" y1="35" x2="90" y2="65" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+    <path d="M45 65 L95 65 L75 85 L65 85 Z" fill="#ffffff" />
+    <line x1="70" y1="83" x2="70" y2="120" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+    <circle cx="115" cy="50" r="27" fill="#047857" stroke="#ffffff" stroke-width="5" />
+    <path d="M115 62 L115 38 M103 50 L115 38 L127 50" stroke="#ffffff" stroke-width="6"
+          fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- wordmark -->
+  <text x="640" y="470" text-anchor="middle" font-family="-apple-system, Segoe UI, Inter, sans-serif"
+        font-size="72" font-weight="800" letter-spacing="-1" fill="#1c1917">Recipe<tspan fill="#059669">Upgrader</tspan></text>
+
+  <!-- tagline -->
+  <text x="640" y="520" text-anchor="middle" font-family="-apple-system, Segoe UI, Inter, sans-serif"
+        font-size="26" font-weight="600" fill="#44403c">Upgrade your recipe, not your willpower.</text>
+</svg>
