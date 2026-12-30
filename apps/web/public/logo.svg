@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#059669" />
+
+  <!-- fork -->
+  <line x1="20" y1="14" x2="20" y2="26" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <line x1="28" y1="14" x2="28" y2="26" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <line x1="36" y1="14" x2="36" y2="26" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M18 26 L38 26 L30 34 L26 34 Z" fill="#ffffff" />
+  <line x1="28" y1="33" x2="28" y2="48" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+
+  <!-- upgrade badge -->
+  <circle cx="46" cy="20" r="11" fill="#047857" stroke="#ffffff" stroke-width="2" />
+  <path
+    d="M46 25 L46 15 M41 20 L46 15 L51 20"
+    stroke="#ffffff"
+    stroke-width="2.5"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
