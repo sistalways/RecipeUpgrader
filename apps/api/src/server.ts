@@ -19,6 +19,11 @@ export async function buildServer() {
   });
 
   await app.register(helmet);
+    // Never let browsers or proxies cache API responses (some contain a user's saved recipes).
+  app.addHook("onSend", async (_request, reply, payload) => {
+    reply.header("Cache-Control", "no-store");
+    return payload;
+  });
   await app.register(cors, {
     origin: env.ALLOWED_ORIGINS,
   });
